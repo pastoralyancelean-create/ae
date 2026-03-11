@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 80px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 30px;
+            letter-spacing: 10px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .unlock-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .unlock-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .error {
+            color: #e74c3c;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .hint {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">AE</div>
+        <h2>Enter PIN to Continue</h2>
+        <input type="password" class="pin-input" id="pinInput" maxlength="4" placeholder="••••">
+        <button class="unlock-btn" onclick="checkPin()">Unlock</button>
+        <p class="hint">Hint: Your birthdate (MMDD)</p>
+        <p class="error" id="error"></p>
+    </div>
+
+    <script>
+        const pinInput = document.getElementById('pinInput');
+        const errorMsg = document.getElementById('error');
+
+        pinInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPin();
+            }
+        });
+
+        function checkPin() {
+            const pin = pinInput.value;
+            if (pin === '0701') {
+                window.location.href = 'main.html';
+            } else {
+                errorMsg.textContent = 'Incorrect PIN. Try again!';
+                pinInput.value = '';
+                setTimeout(() => {
+                    errorMsg.textContent = '';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
